@@ -18,9 +18,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "copper-spigot-justfatlard";
+	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	public static final Identifier COPPER_SPIGOT_ID = Identifier.fromNamespaceAndPath(MOD_ID, "copper_spigot");
 
@@ -81,6 +84,6 @@ public class Main implements ModInitializer {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries ->
 			entries.accept(COPPER_SPIGOT_ITEM));
 
-		System.out.println("[" + MOD_ID + "] Loaded (server-side with Pandorical)");
+		LOGGER.info("Loaded (server-side with Pandorical)");
 	}
 }
