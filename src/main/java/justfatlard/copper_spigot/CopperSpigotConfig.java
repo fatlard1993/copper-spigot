@@ -8,9 +8,10 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.io.Reader;
-import java.io.Writer;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 /** {@code config/copper-spigot.json}, written with its defaults on first run. */
 public final class CopperSpigotConfig {
@@ -43,8 +44,14 @@ public final class CopperSpigotConfig {
 	private void save() {
 		try {
 			Files.createDirectories(PATH.getParent());
-			try (Writer writer = Files.newBufferedWriter(PATH)) {
-				GSON.toJson(this, writer);
+			// Written beside the real file and moved over it whole: opening the real file to write
+			// empties it first, and a game stopped mid-write leaves a torn file read back as defaults.
+			Path tmp = PATH.resolveSibling(PATH.getFileName() + ".tmp");
+			Files.writeString(tmp, GSON.toJson(this));
+			try {
+				Files.move(tmp, PATH, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			} catch (AtomicMoveNotSupportedException e) {
+				Files.move(tmp, PATH, StandardCopyOption.REPLACE_EXISTING);
 			}
 		} catch (IOException e) {
 			LOGGER.error("Failed to write {}", PATH, e);
