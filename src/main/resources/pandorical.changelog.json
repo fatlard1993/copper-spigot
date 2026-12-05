@@ -4,6 +4,9 @@
     "Water is endless, as it is from dripstone. Lava is not: every pour empties the lava it came from."
   ],
   "versions": {
+    "1.2.3": [
+      "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout."
+    ],
     "1.2.2": [
       "Describes itself in one short line of what it adds."
     ],
