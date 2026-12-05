@@ -12,7 +12,8 @@ and `fabric.mod.json` (Java).
 
 | File | Responsibility |
 |------|---------------|
-| `Main.java` | Entry point; the block, its item, and its Pandorical content sync |
+| `Main.java` | Entry point; the block, its item, its Pandorical content sync and the `lavaUsedUp` server setting |
+| `CopperSpigotConfig.java` | `config/copper-spigot.json`, written with its defaults on first run |
 | `CopperSpigotBlock.java` | Placement and support, the click and the redstone edge, and the pour itself |
 | `integration/SpigotTipRegistration.java` | The block-tip line, read from the same source and plan the pour uses; loaded only when block-tip is |
 | `gametest/SmokeTest.java` | Builds rigs in a real world and checks every pour comes out as it should |
