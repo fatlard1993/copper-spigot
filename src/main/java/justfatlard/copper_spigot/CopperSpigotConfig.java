@@ -22,14 +22,24 @@ public final class CopperSpigotConfig {
 	/** Off, lava is as endless as water: the source, or the lava cauldron, is left full. */
 	public boolean lavaUsedUp = true;
 
+	/**
+	 * The file is there and could not be read. The mod then runs on its defaults, and nothing is
+	 * written over the file until a setting is changed on purpose. Never saved: transient.
+	 */
+	private transient boolean unreadable;
+
 	public static CopperSpigotConfig load() {
 		CopperSpigotConfig config = new CopperSpigotConfig();
-		if (Files.exists(PATH)) {
+		// "Not known to be missing" rather than "known to be there": reading it is what finds out
+		// whether a file the game may not look at can be read.
+		if (!Files.notExists(PATH)) {
 			try (Reader reader = Files.newBufferedReader(PATH)) {
 				CopperSpigotConfig read = GSON.fromJson(reader, CopperSpigotConfig.class);
-				if (read != null) config = read;
+				// An empty file reads as null: emptied by hand, and what it held is not known.
+				if (read == null) throw new IOException("it is empty");
+				config = read;
 			} catch (IOException | RuntimeException e) {
-				LOGGER.error("Failed to read {}, using defaults", PATH, e);
+				return unreadable(e);
 			}
 		}
 		config.save();
@@ -41,7 +51,31 @@ public final class CopperSpigotConfig {
 		save();
 	}
 
+	/**
+	 * A file that will not read. Saving the defaults over it lost every setting in it to one typo;
+	 * now it is copied aside to {@code .bad}, left where it is, and the defaults are kept in memory.
+	 */
+	private static CopperSpigotConfig unreadable(Exception why) {
+		Path aside = PATH.resolveSibling(PATH.getFileName() + ".bad");
+		try {
+			Files.copy(PATH, aside, StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException | RuntimeException e) {
+			LOGGER.error("[copper-spigot] Could not copy {} aside to {}: {}", PATH, aside, e.toString());
+		}
+		LOGGER.error("[copper-spigot] {} could not be read ({}). Running on the defaults; nothing will be written over"
+			+ " the file until a setting is changed in the mod menu. Fix it and restart to have it back; a copy is at {}",
+			PATH, why.toString(), aside);
+		CopperSpigotConfig defaults = new CopperSpigotConfig();
+		defaults.unreadable = true;
+		return defaults;
+	}
+
 	private void save() {
+		if (unreadable) {
+			// Only ever reached from a setting changed on purpose: load never saves an unreadable file.
+			unreadable = false;
+			LOGGER.warn("[copper-spigot] {} is being written over by a setting changed on purpose; what it held is in {}.bad", PATH, PATH.getFileName());
+		}
 		try {
 			Files.createDirectories(PATH.getParent());
 			// Written beside the real file and moved over it whole: opening the real file to write
