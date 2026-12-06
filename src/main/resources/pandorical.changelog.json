@@ -4,6 +4,11 @@
     "Water is endless, as it is from dripstone. Lava is not: every pour empties the lava it came from."
   ],
   "versions": {
+    "1.2.4": [
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+      "A game stopped while saving its settings no longer leaves the file torn and read back as defaults.",
+      "A settings file that will not read is kept and copied aside to .bad, the mod running on its defaults, instead of being written over with them."
+    ],
     "1.2.3": [
       "Logs through the mod's SLF4J logger, as the rest of the suite does, rather than printing to stdout."
     ],
