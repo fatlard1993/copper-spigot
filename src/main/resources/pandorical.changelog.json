@@ -4,6 +4,9 @@
     "Water is endless, as it is from dripstone. Lava is not: every pour empties the lava it came from."
   ],
   "versions": {
+    "1.2.5": [
+      "The demo's guide is Plumber as a copper golem, where npcd is installed."
+    ],
     "1.2.4": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
       "A game stopped while saving its settings no longer leaves the file torn and read back as defaults.",
