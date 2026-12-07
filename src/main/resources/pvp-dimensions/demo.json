@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Plumber", "disguise": "minecraft:copper_golem" },
     "name": "Copper Spigot",
     "icon": "copper-spigot-justfatlard:copper_spigot",
     "about": [
