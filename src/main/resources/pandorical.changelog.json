@@ -4,6 +4,9 @@
     "Water is endless, as it is from dripstone. Lava is not: every pour empties the lava it came from."
   ],
   "versions": {
+    "1.2.6": [
+      "The copper spigot is in the Functional Blocks tab after the cauldron instead of at the end of the tab."
+    ],
     "1.2.5": [
       "The demo's guide is Plumber as a copper golem, where npcd is installed."
     ],
