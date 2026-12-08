@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -81,8 +82,9 @@ public class Main implements ModInitializer {
 
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> CopperSpigotBlock.forgetTurns());
 
-		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries ->
-			entries.accept(COPPER_SPIGOT_ITEM));
+		// Beside the cauldron, the other block that holds and hands out a source.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output ->
+			output.insertAfter(Items.CAULDRON, COPPER_SPIGOT_ITEM));
 
 		LOGGER.info("Loaded (server-side with Pandorical)");
 	}
