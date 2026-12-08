@@ -16,12 +16,12 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 public class Main implements ModInitializer {
 	public static final String MOD_ID = "copper-spigot-justfatlard";
 	private static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
@@ -39,7 +39,7 @@ public class Main implements ModInitializer {
 			.forceSolidOn()
 			.requiresCorrectToolForDrops()
 			.strength(3.0F, 6.0F)
-			.sound(SoundType.COPPER)
+			.sound(BlockSoundSets.COPPER)
 			.noOcclusion()
 			.setId(COPPER_SPIGOT_BLOCK_KEY)
 	);

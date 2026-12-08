@@ -419,7 +419,7 @@ public class CopperSpigotBlock extends Block {
 
 		Player player = filling.player();
 		ItemStack held = player.getItemInHand(filling.hand());
-		player.setItemInHand(filling.hand(), ItemUtils.createFilledResult(held, player, new ItemStack(source.fluid().getBucket())));
+		player.setItemInHand(filling.hand(), ItemUtils.createFilledResult(held, player, new ItemStack(level.registryAccess().getOrThrow(source.fluid().getBucket()))));
 		player.awardStat(Stats.ITEM_USED.get(Items.BUCKET));
 
 		if (source.fluid() == Fluids.LAVA && config.lavaUsedUp) consume(level, from, source);
@@ -484,7 +484,7 @@ public class CopperSpigotBlock extends Block {
 		}
 
 		// The fluid state rather than the block, so a waterlogged block is water and flowing
-		// water, whose type is the flowing kind, is not a source.
+		// water is not a source.
 		FluidState fluid = level.getFluidState(pos);
 		if (fluid.isSourceOfType(Fluids.WATER)) return new Source(Fluids.WATER, false);
 		if (fluid.isSourceOfType(Fluids.LAVA)) return new Source(Fluids.LAVA, false);
@@ -507,7 +507,7 @@ public class CopperSpigotBlock extends Block {
 		if (target.getFluidState().isSourceOfType(fluid)) return Plan.BLOCKED;
 
 		boolean waterlogs = fluid == Fluids.WATER && target.getBlock() instanceof LiquidBlockContainer container
-			&& container.canPlaceLiquid(null, level, pos, target, fluid);
+			&& container.canPlaceLiquid(null, level, pos, target, fluid.defaultFluidState());
 		if (!target.isAir() && !target.canBeReplaced(fluid) && !waterlogs) return Plan.BLOCKED;
 
 		if (fluid == Fluids.WATER && level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos)) {
@@ -540,7 +540,7 @@ public class CopperSpigotBlock extends Block {
 				return Pour.POURED;
 			}
 			case WATERLOG -> {
-				if (!((LiquidBlockContainer) target.getBlock()).placeLiquid(level, pos, target, Fluids.WATER.getSource(false))) {
+				if (!((LiquidBlockContainer) target.getBlock()).placeLiquid(level, pos, target, Fluids.WATER.getSource())) {
 					return Pour.DRY;
 				}
 			}
