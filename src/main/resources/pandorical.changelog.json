@@ -1,4 +1,5 @@
 {
+  "group": "Redstone",
   "overview": [
     "One block: a copper tap. Hang it under a block or fix it to a wall, and it pours a whole source block of whatever water or lava sits on the far side of that block.",
     "Water is endless, as it is from dripstone. Lava is not: every pour empties the lava it came from."

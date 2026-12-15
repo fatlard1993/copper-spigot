@@ -1,13 +1,6 @@
 # Copper Spigot
 
-A Fabric mod that adds one block: a copper tap that pours a whole source block on demand.
-
-## Where It Goes
-
-- **Hanging** from the underside of a block, a short pipe straight down.
-- **On a wall**, a pipe out of the wall with the spout turned down.
-
-Never on a floor: a spigot pointing up pours nothing. Take away the block it is fixed to and it comes off with it, and drops.
+A copper tap, fixed to a wall or hung under a ceiling, pours whatever water or lava is behind it: endless water, lava that runs out.
 
 ## What It Pours
 
@@ -27,11 +20,16 @@ What it draws lands **directly beneath the spout**:
 - Anywhere a bucket could pour, a source block goes down, by a bucket's rules: a waterloggable block is waterlogged, and water poured in the Nether boils away with a hiss.
 - Anywhere else nothing comes out, and the tap gives a dry click to say it turned.
 
+## Where It Goes
+
+- **Hanging** from the underside of a block, a short pipe straight down.
+- **On a wall**, a pipe out of the wall with the spout turned down.
+
+Never on a floor: a spigot pointing up pours nothing. Take away the block it is fixed to and it comes off with it, and drops.
+
 ## Water Is Free, Lava Is Not
 
 Water is never used up, as dripstone never uses it up and two buckets already make it endless. **Lava is**: the source block, or the lava cauldron, is emptied by every pour. A spigot moves lava; it never makes it.
-
-A server that would rather have endless lava turns off `lavaUsedUp` in `config/copper-spigot.json`, or flips **Pouring lava uses it up** under the mod's server settings in the Pandorical mod menu (ops only). Then lava is left behind the wall just as water is.
 
 ## Turning It
 
@@ -54,16 +52,22 @@ C C
 
 With [block-tip](https://github.com/fatlard1993/block-tip) on the server, looking at a spigot says what it would draw and what would happen below: *Water: fills the cauldron*, *Lava: pours below*, *Water: blocked below*, or *Nothing to draw*. Holding an empty bucket, it says *Water: fills your bucket*. The source sits behind a wall or above a ceiling where you cannot see it, so this is the way to tell whether a dry click is the spigot's back or its front. block-tip is optional; without it the spigot works the same.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Copper Spigot runs server-side, and Pandorical is required there: the server will not load this mod without it. It ships the spigot's block, item, models and textures through Pandorical's content sync.
 
-**The Pandorical mod must be installed client-side** to see it. The spigot is a real registered block, so a client without Pandorical cannot render it and cannot receive chunks containing one.
+**The Pandorical mod must be installed client-side.** The spigot is a real registered block and item, new to the game, so a game without Pandorical cannot join a server running this mod.
 
-## Development
+### Endless lava
+
+A server that would rather have endless lava turns off `lavaUsedUp` in `config/copper-spigot.json`, or flips **Pouring lava uses it up** under the mod's server settings in the Pandorical mod menu (ops only). Then lava is left behind the wall just as water is.
+
+### Development
 
 Installing, the map of the source and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
