@@ -5,9 +5,6 @@
     "Water is endless, as it is from dripstone. Lava is not: every pour empties the lava it came from."
   ],
   "versions": {
-    "1.2.7": [
-      "Runs on Minecraft 26.4."
-    ],
     "1.2.6": [
       "The copper spigot is in the Functional Blocks tab after the cauldron instead of at the end of the tab."
     ],
