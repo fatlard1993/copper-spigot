@@ -1,5 +1,7 @@
 # Copper Spigot
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/copper-spigot"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 A copper tap, fixed to a wall or hung under a ceiling, pours whatever water or lava is behind it: endless water, lava that runs out.
 
 ## What It Pours
