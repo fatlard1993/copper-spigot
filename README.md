@@ -4,6 +4,8 @@
 
 A copper tap, fixed to a wall or hung under a ceiling, pours whatever water or lava is behind it: endless water, lava that runs out.
 
+![Two copper taps on a stone brick wall, one hung under a jutting ledge over a cauldron of lava and one jutting out of the wall over a cauldron of water](screenshots/spigots.jpg)
+
 ## What it pours
 
 Think of pointed dripstone, made deliberate. A spigot draws from whatever is on the **far side of the block it is fixed to**: the block above the ceiling it hangs from, or the block behind the wall it juts out of. That can be:

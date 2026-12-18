@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.copper_spigot.gametest.SmokeTest",
-			"justfatlard.copper_spigot.gametest.CreativeTabPlacing"
+			"justfatlard.copper_spigot.gametest.CreativeTabPlacing",
+			"justfatlard.copper_spigot.gametest.Showcase"
 		]
 	},
 	"depends": {
