@@ -5,6 +5,9 @@
     "Water is endless, as it is from dripstone. Lava is not: every pour empties the lava it came from."
   ],
   "versions": {
+    "1.2.10": [
+      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+    ],
     "1.2.6": [
       "The copper spigot is in the Functional Blocks tab after the cauldron instead of at the end of the tab."
     ],
